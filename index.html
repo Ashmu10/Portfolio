@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Full Stack Developer Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+      --text-gradient: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+      --dark-bg: #0f172a;
+      --nav-bg: rgba(17, 24, 39, 0.95);
+      --card-bg: rgba(248, 247, 247, 0.95);
+    }
+
+    body {
+      background: linear-gradient(135deg, #e6f0ff 0%, #f5f7fa 100%);
+      color: #2c3e50;
+      padding-top: 70px;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      background-color: var(--nav-bg) !important;
+    }
+
+    .profile-pic-container {
+      width: 100%;
+      max-width: 220px;
+      aspect-ratio: 1/1; 
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      background: linear-gradient(45deg, #2563eb, #0891b2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      margin: 0 auto;
+    }
+
+    .profile-pic-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 50px;
+      background: rgba(255, 255, 255, 0.95);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    .intro h1 {
+      text-align: center;
+      background: var(--text-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+      background: var(--card-bg);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: none;
+      border-radius: 15px;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-title {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 30px;
+      padding: 30px 0 ;
+      background: var(--dark-bg);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      color: #ebe3e3;
+      text-align: center;
+    }
+
+    .modal-content {
+      border-radius: 15px;
+      border: none;
+    }
+
+    .modal-header {
+      background: var(--primary-gradient);
+      color: white;
+      border-radius: 15px 15px 0 0;
+    }
+
+    .btn-gradient {
+      background: var(--primary-gradient);
+      border: none;
+      color: white;
+      border-radius: 10px;
+      padding: 10px 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+      color: white;
+    }
+    
+    .card-title a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .project-card {
+      height: 100%;
+      transition: transform 0.3s ease;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    @media (max-width: 768px) {
+      .intro .row {
+        flex-direction: column-reverse;
+      }
+      
+      .profile-pic-container {
+        max-width: 180px;
+        margin-bottom: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">My Portfolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+          <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+          <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+          <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+          <li class="nav-item"><a class="nav-link" href="project.html">Projects</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<div class="container intro">
+  <div class="row align-items-center">
+  
+    <div class="col-lg-8 col-md-7 mb-4 mb-md-0">
+      <h1 class="display-4">Ashmu Sharma Bhattarai</h1>
+      <h3 class="mb-4 text-muted">Junior Full Stack Developer</h3>
+      <p class="lead mb-3">
+        Welcome to my portfolio! As a graduating developer ready to make my mark in the tech industry, 
+        I've created this comprehensive showcase of my full stack development skills. This portfolio 
+        demonstrates my proficiency across the entire web development spectrum - from crafting responsive 
+        user interfaces to building robust backend systems.
+      </p>
+      <p class="mb-4">
+        I'm passionate about creating seamless digital experiences and solving complex problems through 
+        clean, efficient code. Explore my work across <strong>HTML</strong> • <strong>CSS</strong> • 
+        <strong>Bootstrap</strong> • <strong>JavaScript</strong> and discover how I bring ideas to life 
+        through modern web technologies.
+      </p>
+    </div>
+
+    <div class="col-lg-4 col-md-5 text-center">
+      <div class="profile-pic-container">
+        <img src="Ashmu Sharma Bhattarai.JPG" alt="Ashmu Sharma Bhattarai" onerror="this.style.display='none'; this.parentNode.innerHTML='<div style=\'font-size: 3.5rem;\'>AS</div>'">
+      </div>
+    </div>
+  </div>
+</div>
+
+  <footer>
+    <div class="container">
+      <p class="mb-0">&copy; 2025 Ashmu Sharma Bhattarai — Full Stack Developer Portfolio</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const viewWorkBtn = document.getElementById('viewWorkBtn');
+      if (viewWorkBtn) {
+        viewWorkBtn.addEventListener('click', function() {
+          document.getElementById('cards').scrollIntoView({behavior: 'smooth'});
+        });
+      }
+
+      const cards = document.querySelectorAll('.card-hover');
+      cards.forEach(card => {
+        const link = card.getAttribute('data-link');
+        if (link) {
+          card.addEventListener('click', function() {
+            window.location.href = link;
+          });
+        }
+      });
+
+      const currentPage = window.location.pathname.split('/').pop();
+      const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+      navLinks.forEach(link => {
+        const linkPage = link.getAttribute('href');
+        if (linkPage === currentPage || (currentPage === '' && linkPage === 'index.html')) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

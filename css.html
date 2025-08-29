@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Learning Guide - Professional Edition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+            --text-gradient: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+            --dark-bg: #0f172a;
+            --nav-bg: rgba(17, 24, 39, 0.95);
+            --card-bg: rgba(248, 247, 247, 0.95);
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #e74c3c;
+            --text-color: #2c3e50;
+            --light-bg: #f8f9fa;
+            --border-color: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e6f0ff 0%, #f5f7fa 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-top: 70px;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            background-color: var(--nav-bg) !important;
+        }
+
+        .professional-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .professional-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .section-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .card-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .code-example {
+            background: #1e1e1e;
+            color: #e6e6e6;
+            padding: 1.5rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .code-example .tag {
+            color: #569cd6;
+        }
+
+        .code-example .attribute {
+            color: #9cdcfe;
+        }
+
+        .code-example .string {
+            color: #ce9178;
+        }
+
+        .code-example .property {
+            color: #d4d4aa;
+        }
+
+        .code-example .value {
+            color: #ce9178;
+        }
+
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .comparison-box {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .comparison-header {
+            background: var(--secondary-color);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .comparison-content {
+            padding: 1rem;
+            min-height: 200px;
+            background: white;
+        }
+
+        .no-css-demo h1 {
+            font-size: 2rem;
+            margin: 0.67rem 0;
+        }
+
+        .no-css-demo p {
+            margin: 1rem 0;
+        }
+
+        .no-css-demo ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        .with-css-demo {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+        }
+
+        .with-css-demo h1 {
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .with-css-demo p {
+            background: rgba(255,255,255,0.1);
+            padding: 0.8rem;
+            border-radius: 6px;
+            margin: 0.5rem 0;
+        }
+
+        .with-css-demo ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .with-css-demo li {
+            background: rgba(255,255,255,0.15);
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            border-radius: 4px;
+            border-left: 3px solid #fff;
+        }
+
+        .highlight-info {
+            background: linear-gradient(135deg, #e8f4fd, #f0f7ff);
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-color);
+            margin: 1rem 0;
+        }
+
+        .contact-form-section {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .form-body {
+            padding: 2rem;
+            background: #fafafa;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.2rem rgba(231, 76, 60, 0.25);
+        }
+
+        .btn-gradient {
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+            border-radius: 10px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+            color: white;
+        }
+
+        .btn-outline-secondary {
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .btn-outline-secondary:hover {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .css-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .feature-item {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .final-section {
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 30px 0;
+            background: var(--dark-bg);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            color: #ebe3e3;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">My Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navLinks">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="css.html">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                    <li class="nav-item"><a class="nav-link" href="project.html">Projects</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <header class="section-header">
+            <h1 class="section-title">CSS Mastery Guide</h1>
+            <p class="section-subtitle">Transform Plain HTML into Beautiful Web Pages</p>
+        </header>
+
+        <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+                <div class="professional-card p-4 h-100">
+                    <h2 class="card-title">What is CSS?</h2>
+                    <p><strong>Cascading Style Sheets (CSS)</strong> is a stylesheet language used to describe the presentation and visual formatting of HTML documents. CSS controls layout, colors, fonts, spacing, and responsive design.</p>
+                    
+                    <div class="highlight-info">
+                        <strong>Core Purpose:</strong> CSS separates content (HTML) from presentation, making websites more maintainable and visually appealing.
+                    </div>
+
+                    <h4 class="mt-4 mb-3">CSS Capabilities:</h4>
+                    <div class="css-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">🎨</div>
+                            <strong>Styling</strong>
+                            <p>Colors, fonts, backgrounds</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📐</div>
+                            <strong>Layout</strong>
+                            <p>Positioning, flexbox, grid</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📱</div>
+                            <strong>Responsive</strong>
+                            <p>Mobile-friendly designs</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✨</div>
+                            <strong>Animations</strong>
+                            <p>Transitions and effects</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="professional-card p-4 h-100">
+                    <h2 class="card-title">CSS Syntax</h2>
+                    <div class="code-example">
+<span class="tag">selector</span> {
+    <span class="property">property</span>: <span class="value">value</span>;
+    <span class="property">property</span>: <span class="value">value</span>;
+}
+
+<span class="comment">/* Example */</span>
+<span class="tag">h1</span> {
+    <span class="property">color</span>: <span class="value">blue</span>;
+    <span class="property">font-size</span>: <span class="value">24px</span>;
+    <span class="property">text-align</span>: <span class="value">center</span>;
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="professional-card p-4">
+                    <h2 class="card-title">With CSS vs Without CSS</h2>
+                    <p>See the dramatic difference CSS makes to the same HTML content:</p>
+                    
+                    <div class="comparison-container">
+                        <div class="comparison-box">
+                            <div class="comparison-header">Without CSS (Plain HTML)</div>
+                            <div class="comparison-content no-css-demo">
+                                <h1>Welcome to My Website</h1>
+                                <p>This is how HTML looks without any styling. Plain, basic, and unstyled.</p>
+                                <ul>
+                                    <li>No colors</li>
+                                    <li>Default fonts</li>
+                                    <li>Basic spacing</li>
+                                </ul>
+                                <p>Not very appealing, right?</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-box">
+                            <div class="comparison-header">With CSS (Styled)</div>
+                            <div class="comparison-content with-css-demo">
+                                <h1>Welcome to My Website</h1>
+                                <p>This is the same HTML content but with CSS styling applied. Much more professional and visually appealing!</p>
+                                <ul>
+                                    <li>Beautiful colors</li>
+                                    <li>Custom fonts</li>
+                                    <li>Perfect spacing</li>
+                                </ul>
+                                <p>CSS transforms everything!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="professional-card p-4">
+                    <h2 class="card-title">Simple CSS Example (HTML + CSS)</h2>
+                    <p>Here's a complete example showing HTML with CSS styling:</p>
+                    
+                    <div class="code-example">
+<span class="comment">&lt;!-- HTML + CSS Example --&gt;</span>
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attribute">lang=</span><span class="string">"en"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attribute">charset=</span><span class="string">"UTF-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attribute">name=</span><span class="string">"viewport"</span> <span class="attribute">content=</span><span class="string">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>My Styled Website<span class="tag">&lt;/title&gt;</span>
+    <span class="tag">&lt;style&gt;</span>
+        <span class="comment">/* CSS Styles */</span>
+        <span class="tag">body</span> {
+            <span class="property">font-family</span>: <span class="value">'Arial', sans-serif</span>;
+            <span class="property">background-color</span>: <span class="value">#f4f4f4</span>;
+            <span class="property">margin</span>: <span class="value">0</span>;
+            <span class="property">padding</span>: <span class="value">20px</span>;
+        }
+        
+        <span class="tag">header</span> {
+            <span class="property">background</span>: <span class="value">linear-gradient(135deg, #667eea, #764ba2)</span>;
+            <span class="property">color</span>: <span class="value">white</span>;
+            <span class="property">text-align</span>: <span class="value">center</span>;
+            <span class="property">padding</span>: <span class="value">2rem</span>;
+            <span class="property">border-radius</span>: <span class="value">10px</span>;
+            <span class="property">margin-bottom</span>: <span class="value">2rem</span>;
+        }
+        
+        <span class="tag">h1</span> {
+            <span class="property">font-size</span>: <span class="value">2.5rem</span>;
+            <span class="property">margin</span>: <span class="value">0 0 0.5rem 0</span>;
+            <span class="property">text-shadow</span>: <span class="value">2px 2px 4px rgba(0,0,0,0.3)</span>;
+        }
+        
+        <span class="tag">.container</span> {
+            <span class="property">max-width</span>: <span class="value">800px</span>;
+            <span class="property">margin</span>: <span class="value">0 auto</span>;
+            <span class="property">background</span>: <span class="value">white</span>;
+            <span class="property">padding</span>: <span class="value">2rem</span>;
+            <span class="property">border-radius</span>: <span class="value">8px</span>;
+            <span class="property">box-shadow</span>: <span class="value">0 4px 15px rgba(0,0,0,0.1)</span>;
+        }
+        
+        <span class="tag">h2</span> {
+            <span class="property">color</span>: <span class="value">#2c3e50</span>;
+            <span class="property">border-bottom</span>: <span class="value">2px solid #3498db</span>;
+            <span class="property">padding-bottom</span>: <span class="value">0.5rem</span>;
+        }
+        
+        <span class="tag">ul</span> {
+            <span class="property">list-style-type</span>: <span class="value">none</span>;
+            <span class="property">padding</span>: <span class="value">0</span>;
+        }
+        
+        <span class="tag">li</span> {
+            <span class="property">background</span>: <span class="value">#ecf0f1</span>;
+            <span class="property">margin</span>: <span class="value">0.5rem 0</span>;
+            <span class="property">padding</span>: <span class="value">1rem</span>;
+            <span class="property">border-left</span>: <span class="value">4px solid #3498db</span>;
+            <span class="property">border-radius</span>: <span class="value">4px</span>;
+            <span class="property">transition</span>: <span class="value">transform 0.2s ease</span>;
+        }
+        
+        <span class="tag">li:hover</span> {
+            <span class="property">transform</span>: <span class="value">translateX(10px)</span>;
+            <span class="property">background</span>: <span class="value">#d5dbdb</span>;
+        }
+        
+        <span class="tag">a</span> {
+            <span class="property">color</span>: <span class="value">#e74c3c</span>;
+            <span class="property">text-decoration</span>: <span class="value">none</span>;
+            <span class="property">font-weight</span>: <span class="value">600</span>;
+        }
+        
+        <span class="tag">a:hover</span> {
+            <span class="property">text-decoration</span>: <span class="value">underline</span>;
+        }
+    <span class="tag">&lt;/style&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;header&gt;</span>
+        <span class="tag">&lt;h1&gt;</span>Welcome to My Website<span class="tag">&lt;/h1&gt;</span>
+        <span class="tag">&lt;p&gt;</span>Professional Web Developer<span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;/header&gt;</span>
+
+    <span class="tag">&lt;div</span> <span class="attribute">class=</span><span class="string">"container"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;h2&gt;</span>About Me<span class="tag">&lt;/h2&gt;</span>
+        <span class="tag">&lt;p&gt;</span>Hi! I'm Ashmu and I'm learning web development. CSS transforms plain HTML into beautiful, professional websites.<span class="tag">&lt;/p&gt;</span>
+        
+        <span class="tag">&lt;h2&gt;</span>My Skills<span class="tag">&lt;/h2&gt;</span>
+        <span class="tag">&lt;ul&gt;</span>
+            <span class="tag">&lt;li&gt;</span>HTML for structure<span class="tag">&lt;/li&gt;</span>
+            <span class="tag">&lt;li&gt;</span>CSS for styling<span class="tag">&lt;/li&gt;</span>
+            <span class="tag">&lt;li&gt;</span>JavaScript for interactivity<span class="tag">&lt;/li&gt;</span>
+        <span class="tag">&lt;/ul&gt;</span>
+        
+        <span class="tag">&lt;h2&gt;</span>Contact<span class="tag">&lt;/h2&gt;</span>
+        <span class="tag">&lt;p&gt;</span>Email: <span class="tag">&lt;a</span> <span class="attribute">href=</span><span class="string">"mailto:ctse25e.amu@ismt.edu.np"</span><span class="tag">&gt;</span>ctse25e.amu@ismt.edu.np<span class="tag">&lt;/a&gt;&lt;/p&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="professional-card p-4">
+                    <h2 class="card-title">Essential CSS Concepts</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Selectors</h4>
+                            <div class="code-example">
+<span class="comment">/* Element Selector */</span>
+<span class="tag">h1</span> { <span class="property">color</span>: <span class="value">blue</span>; }
+
+<span class="comment">/* Class Selector */</span>
+<span class="tag">.my-class</span> { <span class="property">background</span>: <span class="value">red</span>; }
+
+<span class="comment">/* ID Selector */</span>
+<span class="tag">#my-id</span> { <span class="property">font-size</span>: <span class="value">20px</span>; }
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h4>Common Properties</h4>
+                            <div class="code-example">
+<span class="property">color</span>: <span class="value">#333</span>;           <span class="comment">/* Text color */</span>
+<span class="property">background</span>: <span class="value">#f4f4f4</span>;    <span class="comment">/* Background */</span>
+<span class="property">font-size</span>: <span class="value">18px</span>;       <span class="comment">/* Text size */</span>
+<span class="property">margin</span>: <span class="value">10px</span>;          <span class="comment">/* Outer space */</span>
+<span class="property">padding</span>: <span class="value">15px</span>;         <span class="comment">/* Inner space */</span>
+<span class="property">border</span>: <span class="value">1px solid #ccc</span>; <span class="comment">/* Border */</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="final-section">
+            <h3>Ready to Master CSS?</h3>
+            <p class="mb-3">CSS is what transforms your HTML from plain documents into beautiful, professional websites. Keep practicing and experimenting!</p>
+            <button class="btn btn-gradient" onclick="showEncouragement()">Continue Learning</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Ashmu Sharma Bhattarai — Full Stack Developer Portfolio</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+
+        function showEncouragement() {
+            alert('Great choice! CSS is what makes websites beautiful and engaging. Keep learning and creating amazing designs!');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage || (currentPage === '' && linkPage === 'index.html')) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

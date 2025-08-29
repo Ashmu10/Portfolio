@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Learning Guide & Interactive Components</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+            --text-gradient: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+            --dark-bg: #0f172a;
+            --nav-bg: rgba(17, 24, 39, 0.95);
+            --card-bg: rgba(248, 247, 247, 0.95);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #c8cccf 0%, #f1f3f6 100%);
+            color: #2c3e50;
+            padding-top: 70px; 
+        }
+
+        .main-content { flex: 1; }
+
+        .navbar {
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            background-color: var(--nav-bg) !important;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 30px 0;
+            background: var(--dark-bg);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            color: #ebe3e3;
+            text-align: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .interactive-playground {
+            background: linear-gradient(135deg, #ffffff 0%, #e8eaeb 100%);
+            color: rgb(12, 10, 10);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .playground-section {
+            background: rgba(5, 5, 5, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            backdrop-filter: blur(5px);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .hero-subtitle { font-size: 1rem; }
+        }
+
+        .code-block {
+            background: #f1f3f6;
+            padding: 0.75rem;
+            border-radius: 5px;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+
+        .btn-demo {
+            margin: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">My Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navLinks">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="bootstrap.html">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                    <li class="nav-item"><a class="nav-link" href="project.html">Projects</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content" style="padding-top: 30px;">
+     
+        <section class="hero-section d-flex align-items-center justify-content-center" 
+                 style="background: linear-gradient(135deg, #2c3e50); padding: 50px 20px; color: white; text-align: center; border-radius: 12px; margin-bottom: 3rem;">
+            <div class="container">
+                <h1 class="hero-title">Bootstrap Framework</h1>
+                <p class="hero-subtitle">
+                    Build responsive, mobile-first websites with the world's most popular CSS framework
+                </p>
+            </div>
+        </section>
+
+        <section id="what-is" class="glass-card p-4">
+            <h2 class="section-header">What is Bootstrap?</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p><strong>Bootstrap</strong> is a powerful, feature-packed front-end toolkit that provides developers with a comprehensive collection of HTML, CSS, and JavaScript components for building responsive websites quickly and efficiently.</p>
+                    <div class="highlight-box">
+                        <strong>Core Benefits:</strong> Responsive grid system, pre-built components, utility classes, cross-browser compatibility, and extensive documentation.
+                    </div>
+                    <h4>Key Features:</h4>
+                    <ul>
+                        <li><strong>Responsive Grid:</strong> 12-column flexible grid system</li>
+                        <li><strong>Components:</strong> Buttons, forms, navigation, cards, modals</li>
+                        <li><strong>Utilities:</strong> Spacing, colors, typography, display classes</li>
+                        <li><strong>JavaScript:</strong> Interactive components without jQuery</li>
+                        <li><strong>Customization:</strong> Sass variables and custom builds</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <div class="component-preview text-center">
+                        <h5>Quick Setup</h5>
+                        <div class="code-block">
+&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"&gt;</div>
+                        <p class="text-muted">Add this to your HTML head for instant Bootstrap!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="buttons" class="glass-card p-4">
+            <h2 class="section-header">Button Components Demo</h2>
+            <h4>Button Variants</h4>
+            <div class="component-preview">
+                <button class="btn btn-primary btn-demo">Primary</button>
+                <button class="btn btn-secondary btn-demo">Secondary</button>
+                <button class="btn btn-success btn-demo">Success</button>
+                <button class="btn btn-danger btn-demo">Danger</button>
+                <button class="btn btn-warning btn-demo">Warning</button>
+                <button class="btn btn-info btn-demo">Info</button>
+                <button class="btn btn-dark btn-demo">Dark</button>
+            </div>
+            <h5 class="mt-3">Button Sizes</h5>
+            <div class="component-preview">
+                <button class="btn btn-primary btn-lg btn-demo">Large</button>
+                <button class="btn btn-primary btn-demo">Default</button>
+                <button class="btn btn-primary btn-sm btn-demo">Small</button>
+            </div>
+            <h5 class="mt-3">Outline Buttons</h5>
+            <div class="component-preview">
+                <button class="btn btn-outline-primary btn-demo">Primary</button>
+                <button class="btn btn-outline-success btn-demo">Success</button>
+                <button class="btn btn-outline-danger btn-demo">Danger</button>
+            </div>
+        </section>
+
+        <section id="examples" class="glass-card p-4">
+            <h2 class="section-header">Simple Bootstrap Example</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4>Bootstrap Button Code</h4>
+                    <div class="code-block">
+&lt;!-- Basic Buttons --&gt;
+&lt;button class="btn btn-primary"&gt;Primary Button&lt;/button&gt;
+&lt;button class="btn btn-success"&gt;Success Button&lt;/button&gt;
+
+&lt;!-- Button with Icon --&gt;
+&lt;button class="btn btn-info"&gt;
+    &lt;i class="bi bi-download"&gt;&lt;/i&gt; Download
+&lt;/button&gt;
+
+&lt;!-- Button Group --&gt;
+&lt;div class="btn-group" role="group"&gt;
+    &lt;button class="btn btn-outline-primary"&gt;Left&lt;/button&gt;
+    &lt;button class="btn btn-outline-primary"&gt;Middle&lt;/button&gt;
+    &lt;button class="btn btn-outline-primary"&gt;Right&lt;/button&gt;
+&lt;/div&gt;</div>
+                </div>
+                <div class="col-lg-6">
+                    <h4>Live Preview</h4>
+                    <div class="component-preview">
+                        <button class="btn btn-primary mb-2">Primary Button</button><br>
+                        <button class="btn btn-success mb-2">Success Button</button><br>
+                        <button class="btn btn-info mb-3">📥 Download</button><br>
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-outline-primary">Left</button>
+                            <button class="btn btn-outline-primary">Middle</button>
+                            <button class="btn btn-outline-primary">Right</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="classes" class="glass-card p-4">
+            <h2 class="section-header">Understanding Bootstrap Classes</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h4>Grid System</h4>
+                    <div class="code-block">
+&lt;div class="container"&gt;
+    &lt;div class="row"&gt;
+        &lt;div class="col-md-6"&gt;Half width&lt;/div&gt;
+        &lt;div class="col-md-6"&gt;Half width&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</div>
+                    <p><strong>Explanation:</strong> Bootstrap uses a 12-column grid system. <code>col-md-6</code> means 6 columns wide on medium screens and larger.</p>
+                </div>
+                <div class="col-md-6">
+                    <h4>Spacing Classes</h4>
+                    <div class="code-block">
+&lt;!-- Margin --&gt;
+&lt;div class="m-3"&gt;Margin all sides&lt;/div&gt;
+&lt;div class="mt-2 mb-4"&gt;Top & bottom margin&lt;/div&gt;
+
+&lt;!-- Padding --&gt;
+&lt;div class="p-3"&gt;Padding all sides&lt;/div&gt;
+&lt;div class="px-4 py-2"&gt;Horizontal & vertical padding&lt;/div&gt;</div>
+                    <p><strong>Pattern:</strong> <code>{property}{side}-{size}</code> where size ranges from 0-5.</p>
+                </div>
+                <div class="col-md-6">
+                    <h4>Text & Color Utilities</h4>
+                    <div class="code-block">
+&lt;!-- Text Classes --&gt;
+&lt;p class="text-center text-primary"&gt;Centered blue text&lt;/p&gt;
+&lt;p class="text-uppercase fw-bold"&gt;Bold uppercase&lt;/p&gt;
+
+&lt;!-- Background Colors --&gt;
+&lt;div class="bg-success text-white p-2"&gt;Success background&lt;/div&gt;</div>
+                </div>
+                <div class="col-md-6">
+                    <h4>Display & Flexbox</h4>
+                    <div class="code-block">
+&lt;!-- Display --&gt;
+&lt;div class="d-flex justify-content-center"&gt;Centered flex&lt;/div&gt;
+&lt;div class="d-none d-md-block"&gt;Hidden on mobile&lt;/div&gt;
+
+&lt;!-- Responsive Display --&gt;
+&lt;div class="d-sm-flex d-md-block"&gt;Responsive display&lt;/div&gt;</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="playground" class="interactive-playground">
+            <h2 class="text-center mb-4">🎮 Interactive Bootstrap Playground</h2>
+            <p class="text-center mb-4">Explore Bootstrap components and see them in action!</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="playground-section">
+                        <h5 class="mb-3">Alert Components</h5>
+                        <div id="alertContainer" class="mb-3">
+                            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                                <strong>Welcome!</strong> This is an interactive alert demonstration.
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        </div>
+                        <button class="btn btn-light btn-sm" onclick="createAlert()">Generate Random Alert</button>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="playground-section">
+                        <h5 class="mb-3">Dynamic Card</h5>
+                        <div class="card" style="max-width: 18rem;">
+                            <div class="card-header" id="cardHeader">Bootstrap Card</div>
+                            <div class="card-body">
+                                <h6 class="card-title" id="cardTitle">Interactive Card</h6>
+                                <p class="card-text" id="cardText">Click below to change this card's theme.</p>
+                                <button class="btn btn-primary btn-sm" onclick="customizeCard()">Change Theme</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="playground-section">
+                        <h5 class="mb-3">Progress Indicators</h5>
+                        <div class="progress mb-2">
+                            <div class="progress-bar" id="progressBar1" style="width: 25%">25%</div>
+                        </div>
+                        <div class="progress mb-2">
+                            <div class="progress-bar bg-success" id="progressBar2" style="width: 50%">50%</div>
+                        </div>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-warning" id="progressBar3" style="width: 75%">75%</div>
+                        </div>
+                        <button class="btn btn-light btn-sm" onclick="animateProgress()">Animate Progress</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="playground-section">
+                        <h5 class="mb-3">Badge Components</h5>
+                        <div class="mb-3">
+                            <span class="badge bg-primary me-2">Primary</span>
+                            <span class="badge bg-success me-2">Success</span>
+                            <span class="badge bg-danger me-2">Danger</span>
+                            <span class="badge bg-warning text-dark me-2">Warning</span>
+                            <span class="badge bg-info">Info</span>
+                        </div>
+                        <button class="btn btn-light btn-sm" onclick="cycleBadges()">Cycle Badge Styles</button>
+                    </div>
+                </div>
+            
+                <div class="col-12">
+                    <div class="playground-section text-center">
+                        <h5 class="mb-3">Modal Component</h5>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#demoModal">
+                            Launch Demo Modal
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Ashmu Sharma Bhattarai — Full Stack Developer Portfolio</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <div class="modal fade" id="demoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Bootstrap Modal Demo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>This is a Bootstrap modal component. Modals are perfect for:</p>
+                    <ul>
+                        <li>Displaying important information</li>
+                        <li>Collecting user input</li>
+                        <li>Confirming actions</li>
+                        <li>Showing detailed content</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createAlert() {
+            const types = ['primary', 'success', 'danger', 'warning', 'info'];
+            const messages = [
+                'This is a primary alert!',
+                'Success! Operation completed.',
+                'Danger! Something went wrong.',
+                'Warning! Check this out.',
+                'Info! Did you know?'
+            ];
+            const idx = Math.floor(Math.random() * types.length);
+            const container = document.getElementById('alertContainer');
+            const div = document.createElement('div');
+            div.className = `alert alert-${types[idx]} alert-dismissible fade show`;
+            div.role = 'alert';
+            div.innerHTML = messages[idx] + 
+                `<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+            container.appendChild(div);
+        }
+
+        function customizeCard() {
+            const card = document.querySelector('.card');
+            const colors = ['primary', 'success', 'danger', 'warning', 'info', 'dark'];
+            const idx = Math.floor(Math.random() * colors.length);
+            card.className = 'card text-white bg-' + colors[idx];
+        }
+
+        function animateProgress() {
+            const bars = [document.getElementById('progressBar1'), 
+                          document.getElementById('progressBar2'), 
+                          document.getElementById('progressBar3')];
+            bars.forEach(bar => {
+                bar.style.transition = 'width 1s';
+                const val = Math.floor(Math.random() * 100) + 1;
+                bar.style.width = val + '%';
+                bar.textContent = val + '%';
+            });
+        }
+
+        function cycleBadges() {
+            const badgeElements = document.querySelectorAll('.badge');
+            badgeElements.forEach(badge => {
+                const classes = ['bg-primary', 'bg-success', 'bg-danger', 'bg-warning text-dark', 'bg-info'];
+                const idx = Math.floor(Math.random() * classes.length);
+                badge.className = 'badge me-2 ' + classes[idx];
+            });
+        }
+    </script>
+</body>
+</html>

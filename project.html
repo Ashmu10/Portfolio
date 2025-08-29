@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Full Stack Project</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e9ebed 0%, #f1f3f6 100%);
+            min-height: 100vh;
+            color: #22282e;
+        }
+
+        .navbar {
+            background: rgba(44, 62, 80, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-section {
+            text-align: center;
+            color: #141d25;
+            margin-bottom: 3rem;
+            padding: 3rem 0;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .tech-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .tech-badge {
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .html-badge { background: #e34c26; }
+        .css-badge { background: #1572b6; }
+        .bootstrap-badge { background: #7952b3; }
+        .js-badge { background: #f7df1e; color: #333; }
+
+        .project-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid #dee2e6;
+        }
+
+        .section-title {
+            background: #007bff;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px 8px 0 0;
+            margin: -2rem -2rem 1rem -2rem;
+            font-weight: bold;
+        }
+
+        .clock-section .section-title {
+            background: #28a745;
+        }
+
+        .calculator-section .section-title {
+            background: #495057;
+        }
+
+        .form-control {
+            margin-bottom: 1rem;
+        }
+
+        .digital-clock {
+            background: #2c3e50;
+            color: #ecf0f1;
+            font-size: 2.5rem;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .clock-date {
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .calculator {
+            background: #495057;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 350px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .calculator-display {
+            background: #2c3e50;
+            color: #00ff88;
+            font-size: 2rem;
+            font-family: 'Courier New', monospace;
+            text-align: right;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+        }
+
+        .calc-btn {
+            height: 60px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .calc-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .calc-btn-number {
+            background: #007bff;
+            color: white;
+        }
+
+        .calc-btn-operator {
+            background: #dc3545;
+            color: white;
+        }
+
+        .calc-btn-equals {
+            background: #28a745;
+            color: white;
+            grid-row: span 2;
+        }
+
+        .calc-btn-clear {
+            background: #dc3545;
+            color: white;
+        }
+
+        .calc-btn-zero {
+            grid-column: span 2;
+        }
+
+        .game-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .game-board {
+            background: #2c3e50;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .explanation-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .tech-explanation {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .feature-list {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .footer-section {
+            background: rgba(17, 24, 39, 0.95);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Full Stack Project</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navLinks">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="project.html">Project</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 100px;">
+        <!-- Hero Section -->
+        <section class="hero-section glass-card p-4">
+            <h1 class="hero-title">Complete Full Stack Project</h1>
+            <p class="hero-subtitle">This project demonstrates how HTML, CSS, Bootstrap, and JavaScript work together to create a complete web application with multiple interactive features.</p>
+            
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <div class="tech-badge html-badge">HTML</div>
+                    <p>Structure & Content</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-badge css-badge">CSS</div>
+                    <p>Styling & Layout</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-badge bootstrap-badge">Bootstrap</div>
+                    <p>Responsive Design</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-badge js-badge">JavaScript</div>
+                    <p>Interactivity</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-4">
+            <!-- Faculty Form -->
+            <div class="col-lg-6">
+                <div class="project-section">
+                    <div class="section-title">Faculty Form with Validation</div>
+                    <p>A faculty form that demonstrates frontend validation and data handling:</p>
+                    
+                    <form id="facultyForm" onsubmit="return validateFacultyForm()">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="firstName" placeholder="Enter first name">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="lastName" placeholder="Enter last name">
+                            </div>
+                        </div>
+                        
+                        <label for="emailAddress" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="emailAddress" placeholder="Enter email address">
+                        
+                        <label for="faculty" class="form-label">Faculty</label>
+                        <select class="form-select" id="faculty">
+                            <option value="">Choose a faculty...</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="science">Science</option>
+                            <option value="arts">Arts</option>
+                            <option value="business">Business</option>
+                            <option value="medicine">Medicine</option>
+                        </select>
+                        
+                        <button type="submit" class="btn btn-primary mt-3">Submit Form</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Digital Clock -->
+            <div class="col-lg-6">
+                <div class="project-section clock-section">
+                    <div class="section-title">Real-Time Digital Clock</div>
+                    <p>A live digital clock that updates every second with 12/24 hour format toggle:</p>
+                    
+                    <div class="digital-clock">
+                        <div id="clockTime">07:27:49 AM</div>
+                        <div class="clock-date" id="clockDate">Wednesday, August 27, 2025</div>
+                        <button class="btn btn-primary mt-3" id="formatToggle" onclick="toggleTimeFormat()">Switch to 24 Hour</button>
+                    </div>
+                    
+                    <div class="row text-center mt-3">
+                        <div class="col-4">
+                            <small class="text-muted">Hours</small>
+                        </div>
+                        <div class="col-4">
+                            <small class="text-muted">Minutes</small>
+                        </div>
+                        <div class="col-4">
+                            <small class="text-muted">Seconds</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator -->
+        <div class="row">
+            <div class="col-lg-6 mx-auto">
+                <div class="project-section calculator-section">
+                    <div class="section-title">Interactive Calculator</div>
+                    <p class="text-center">A fully functional calculator built with JavaScript and styled with CSS.</p>
+                    
+                    <div class="calculator">
+                        <div class="calculator-display" id="calculatorDisplay">0</div>
+                        
+                        <div class="calculator-grid">
+                            <button class="calc-btn calc-btn-clear" onclick="clearCalculator()">C</button>
+                            <button class="calc-btn calc-btn-clear" onclick="deleteLast()">⌫</button>
+                            <button class="calc-btn calc-btn-operator" onclick="appendToDisplay('/')">/</button>
+                            <button class="calc-btn calc-btn-operator" onclick="appendToDisplay('*')">×</button>
+                            
+                            <button class="calc-btn calc-btn-number" onclick="appendToDisplay('7')">7</button>
+                            <button class="calc-btn calc-btn-number" onclick="appendToDisplay('8')">8</button>
+                            <button class="calc-btn calc-btn-number" onclick="appendToDisplay('9')">9</button>
+                            <button class="calc-btn calc-btn-operator" onclick="appendToDisplay('-')">-</button>
+                            
+                            <button class="calc-btn calc-btn-number" onclick="appendToDisplay('4')">4</button>
+                            <button class="calc-btn calc-btn-number" onclick="appendToDisplay('5')">5</button>
+                            <button class="calc-btn calc-btn-number" onclick="appendToDisplay('6')">6</button>
+                            <button class="calc-btn calc-btn-operator" onclick="appendToDisplay('+')">+</button>
+                            
+                            <button class="calc-btn calc-btn-number" onclick="appendToDisplay('1')">1</button>
+                            <button class="calc-btn calc-btn-number" onclick="appendToDisplay('2')">2</button>
+                            <button class="calc-btn calc-btn-number" onclick="appendToDisplay('3')">3</button>
+                            <button class="calc-btn calc-btn-equals" onclick="calculateResult()">=</button>
+                            
+                            <button class="calc-btn calc-btn-number calc-btn-zero" onclick="appendToDisplay('0')">0</button>
+                            <button class="calc-btn calc-btn-number" onclick="appendToDisplay('.')">.</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simple Game -->
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="game-section">
+                    <h3 class="text-center mb-4">Number Guessing Game</h3>
+                    <p class="text-center">Guess the number between 1 and 100!</p>
+                    
+                    <div class="game-board text-center">
+                        <div id="gameMessage" class="mb-3">I'm thinking of a number between 1 and 100...</div>
+                        <div class="row justify-content-center">
+                            <div class="col-md-6">
+                                <input type="number" class="form-control mb-3" id="guessInput" placeholder="Enter your guess" min="1" max="100">
+                                <button class="btn btn-warning me-2" onclick="makeGuess()">Submit Guess</button>
+                                <button class="btn btn-secondary" onclick="resetGame()">New Game</button>
+                            </div>
+                        </div>
+                        <div id="gameStats" class="mt-3">
+                            <span class="badge bg-info me-2">Attempts: <span id="attempts">0</span></span>
+                            <span class="badge bg-warning">Best Score: <span id="bestScore">-</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Explanation -->
+        <div class="row">
+            <div class="col-12">
+                <div class="explanation-section">
+                    <h2 class="text-center mb-4" style="color: #2c3e50;">How This Full Stack Project Works</h2>
+                    
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <h4 style="color: #2c3e50;">Frontend Technologies:</h4>
+                            
+                            <div class="tech-explanation">
+                                <strong>HTML:</strong> Provides the structure and content for forms, buttons, and displays
+                            </div>
+                            
+                            <div class="tech-explanation">
+                                <strong>CSS:</strong> Custom styling for gradients, animations, and visual effects
+                            </div>
+                            
+                            <div class="tech-explanation">
+                                <strong>Bootstrap:</strong> Responsive grid system, form components, and utility classes
+                            </div>
+                            
+                            <div class="tech-explanation">
+                                <strong>JavaScript:</strong> Handles user interactions, form validation, calculations, and real-time updates
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <h4 style="color: #2c3e50;">Key Features Demonstrated:</h4>
+                            
+                            <div class="feature-list">
+                                <strong>Form Validation:</strong> Client-side validation with real-time feedback
+                            </div>
+                            
+                            <div class="feature-list">
+                                <strong>Data Processing:</strong> Capturing and displaying user input
+                            </div>
+                            
+                            <div class="feature-list">
+                                <strong>Real-time Updates:</strong> Live clock with 12/24 hour format toggle
+                            </div>
+                            
+                            <div class="feature-list">
+                                <strong>Mathematical Operations:</strong> Complete calculator functionality
+                            </div>
+                            
+                            <div class="feature-list">
+                                <strong>Responsive Design:</strong> Works on all screen sizes
+                            </div>
+                            
+                            <div class="feature-list">
+                                <strong>Interactive Gaming:</strong> Number guessing with score tracking
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-section">
+            <h3>Full Stack Development Portfolio</h3>
+            <p class="mb-0">&copy; 2025 Ashmu Sharma Bhattarai — Full Stack Developer Portfolio</p>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Faculty Form Validation
+        function validateFacultyForm() {
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('emailAddress').value.trim();
+            const faculty = document.getElementById('faculty').value;
+
+            if (firstName === '') {
+                alert('Please enter your first name!');
+                return false;
+            }
+
+            if (lastName === '') {
+                alert('Please enter your last name!');
+                return false;
+            }
+
+            if (email === '') {
+                alert('Please enter your email address!');
+                return false;
+            }
+
+            if (!email.includes('@') || !email.includes('.')) {
+                alert('Please enter a valid email address!');
+                return false;
+            }
+
+            if (faculty === '') {
+                alert('Please select a faculty!');
+                return false;
+            }
+
+            alert(`Form submitted successfully!\nName: ${firstName} ${lastName}\nEmail: ${email}\nFaculty: ${faculty}`);
+            return false; // Prevent actual submission for demo
+        }
+
+        // Digital Clock
+        let is24HourFormat = false;
+
+        function updateClock() {
+            const now = new Date();
+            const timeElement = document.getElementById('clockTime');
+            const dateElement = document.getElementById('clockDate');
+
+            let hours = now.getHours();
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+
+            let timeString;
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            
+            if (is24HourFormat) {
+                timeString = `${hours.toString().padStart(2, '0')}:${minutes}:${seconds} ${ampm}`;
+            } else {
+                hours = hours % 12;
+                hours = hours ? hours : 12;
+                timeString = `${hours.toString().padStart(2, '0')}:${minutes}:${seconds} ${ampm}`;
+            }
+
+            timeElement.textContent = timeString;
+
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            dateElement.textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        function toggleTimeFormat() {
+            is24HourFormat = !is24HourFormat;
+            const toggleBtn = document.getElementById('formatToggle');
+            toggleBtn.textContent = is24HourFormat ? 'Switch to 12 Hour' : 'Switch to 24 Hour';
+            updateClock();
+        }
+
+        // Calculator
+        let calculatorDisplay = document.getElementById('calculatorDisplay');
+        let currentInput = '';
+        let operator = '';
+        let firstOperand = '';
+
+        function appendToDisplay(value) {
+            if (currentInput === '0' && value !== '.') {
+                currentInput = '';
+            }
+            currentInput += value;
+            calculatorDisplay.textContent = currentInput;
+        }
+
+        function clearCalculator() {
+            currentInput = '';
+            operator = '';
+            firstOperand = '';
+            calculatorDisplay.textContent = '0';
+        }
+
+        function deleteLast() {
+            currentInput = currentInput.slice(0, -1);
+            calculatorDisplay.textContent = currentInput || '0';
+        }
+
+        function calculateResult() {
+            try {
+                const result = eval(currentInput.replace('×', '*'));
+                currentInput = result.toString();
+                calculatorDisplay.textContent = currentInput;
+            } catch (error) {
+                calculatorDisplay.textContent = 'Error';
+                currentInput = '';
+            }
+        }
+
+        // Number Guessing Game
+        let randomNumber = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+        let bestScore = parseInt(localStorage.getItem('bestScore')) || null;
+
+        if (bestScore) {
+            document.getElementById('bestScore').textContent = bestScore;
+        }
+
+        function makeGuess() {
+            const guess = parseInt(document.getElementById('guessInput').value);
+            const messageElement = document.getElementById('gameMessage');
+            
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                messageElement.textContent = 'Please enter a valid number between 1 and 100!';
+                return;
+            }
+
+            attempts++;
+            document.getElementById('attempts').textContent = attempts;
+
+            if (guess === randomNumber) {
+                messageElement.textContent = `Congratulations! You guessed it in ${attempts} attempts!`;
+                messageElement.style.color = '#28a745';
+                
+                if (!bestScore || attempts < bestScore) {
+                    bestScore = attempts;
+                    localStorage.setItem('bestScore', bestScore);
+                    document.getElementById('bestScore').textContent = bestScore;
+                    messageElement.textContent += ' New best score!';
+                }
+            } else if (guess < randomNumber) {
+                messageElement.textContent = `Too low! Try a higher number. (Attempt ${attempts})`;
+                messageElement.style.color = '#ffc107';
+            } else {
+                messageElement.textContent = `Too high! Try a lower number. (Attempt ${attempts})`;
+                messageElement.style.color = '#dc3545';
+            }
+
+            document.getElementById('guessInput').value = '';
+        }
+
+        function resetGame() {
+            randomNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            document.getElementById('attempts').textContent = '0';
+            document.getElementById('gameMessage').textContent = "I'm thinking of a new number between 1 and 100...";
+            document.getElementById('gameMessage').style.color = 'white';
+            document.getElementById('guessInput').value = '';
+        }
+
+        // Start clock
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Enter key support for game
+        document.getElementById('guessInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                makeGuess();
+            }
+        });
+    </script>
+</body>
+</html>

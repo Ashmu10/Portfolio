@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Learning Guide & Interactive Components</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #c8cccf 0%, #f1f3f6 100%);
+            color: #2c3e50;
+        }
+
+        .navbar {
+            background: rgba(17, 24, 39, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section-header {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .hero-section {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+            padding: 3rem 0;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2c3e50 100%);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-left: 4px solid #3498db;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .demo-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border: 2px solid #e9ecef;
+        }
+        
+        .component-preview {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .counter-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #007bff;
+            margin: 1rem 0;
+        }
+        
+        .key-point-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 4px solid #2196f3;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+        
+        .concept-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-left: 3px solid #6c757d;
+        }
+        
+        .concept-code {
+            background: #e9ecef;
+            color: #495057;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        .flex-grow-1 {
+            flex: 1;
+        }
+
+        footer {
+            padding: 30px 0;
+            background: rgba(17, 24, 39, 0.95);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            color: #ebe3e3;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .hero-subtitle { font-size: 1rem; }
+        }
+    </style>
+
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">My Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navLinks">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="javascript.html">JavaScript</a></li>
+                    <li class="nav-item"><a class="nav-link" href="project.html">Projects</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container flex-grow-1" style="padding-top: 100px;">
+
+        <section class="hero-section">
+            <h1 class="hero-title">JavaScript Programming</h1>
+            <p class="hero-subtitle">The programming language that brings websites to life with interactivity and dynamic behavior</p>
+        </section>
+
+        <section id="what-is" class="glass-card p-4">
+            <h2 class="section-header">What is JavaScript?</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p>JavaScript is like the brain and nervous system of a website...</p>
+                    <div class="key-point-box">
+                        <strong>Key Point:</strong> JavaScript runs in the user's browser...
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="component-preview">
+                        <h5>JavaScript in Action</h5>
+                        <button class="btn btn-primary mb-2" onclick="showJSDemo()">Click Me!</button>
+                        <div id="jsDemo" class="mt-2 text-muted">JavaScript will change this text!</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="examples" class="glass-card p-4">
+            <h2 class="section-header">Example 1: Text-Changing Button</h2>
+            <p>This simple example shows how JavaScript can change text when you click a button:</p>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4>HTML + JavaScript Code:</h4>
+                    <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;JavaScript Demo&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2 id="messageText"&gt;Hello! Click the button below.&lt;/h2&gt;
+    &lt;button onclick="changeMessage()"&gt;Change Message&lt;/button&gt;
+    &lt;button onclick="resetMessage()"&gt;Reset Message&lt;/button&gt;
+
+    &lt;script&gt;
+    function changeMessage() {
+        document.getElementById("messageText").innerHTML = "You clicked the button! JavaScript is working!";
+    }
+    
+    function resetMessage() {
+        document.getElementById("messageText").innerHTML = "Hello! Click the button below.";
+    }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+                </div>
+                <div class="col-lg-6">
+                    <h4>Try It Live:</h4>
+                    <div class="component-preview">
+                        <h5 id="messageText" class="mb-3">Hello! Click the button below.</h5>
+                        <button class="btn btn-primary me-2" onclick="changeMessage()">Change Message</button>
+                        <button class="btn btn-secondary" onclick="resetMessage()">Reset Message</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="counter" class="glass-card p-4">
+            <h2 class="section-header">Example 2: Interactive Counter</h2>
+            <p>This example shows how JavaScript can track and update numbers:</p>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4>JavaScript Code:</h4>
+                    <div class="code-block">
+&lt;script&gt;
+let counter = 0;
+
+function increaseCounter() {
+    counter = counter + 1;
+    updateDisplay();
+}
+
+function decreaseCounter() {
+    counter = counter - 1;
+    updateDisplay();
+}
+
+function resetCounter() {
+    counter = 0;
+    updateDisplay();
+}
+
+function updateDisplay() {
+    document.getElementById("counterValue").innerHTML = counter;
+}
+&lt;/script&gt;</div>
+                </div>
+                <div class="col-lg-6">
+                    <h4>Try It Live:</h4>
+                    <div class="component-preview">
+                        <h5>Counter Value:</h5>
+                        <div class="counter-display" id="counterValue">0</div>
+                        <button class="btn btn-success me-2" onclick="increaseCounter()">+ Add 1</button>
+                        <button class="btn btn-danger me-2" onclick="decreaseCounter()">- Subtract 1</button>
+                        <button class="btn btn-secondary" onclick="resetCounter()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="concepts" class="glass-card p-4">
+            <h2 class="section-header">Understanding JavaScript Concepts</h2>
+            <p><strong>Key JavaScript Concepts from Our Examples:</strong></p>
+            
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="concept-item">
+                        <strong>Variables:</strong> <span class="concept-code">let counter = 0;</span> - Store and remember values
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="concept-item">
+                        <strong>Functions:</strong> <span class="concept-code">function changeMessage() {...}</span> - Reusable blocks of code
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="concept-item">
+                        <strong>DOM Manipulation:</strong> <span class="concept-code">document.getElementById()</span> - Find and change HTML elements
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="concept-item">
+                        <strong>Event Handling:</strong> <span class="concept-code">onclick="functionName()"</span> - Respond to user actions
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="concept-item">
+                        <strong>Conditional Logic:</strong> <span class="concept-code">if (userName == "") {...}</span> - Make decisions
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="button-demo" class="glass-card p-4">
+            <h2 class="section-header">Interactive Button Demonstrations</h2>
+            
+            <div class="demo-section">
+                <h4>Button Actions</h4>
+                <div class="component-preview">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <button class="btn btn-primary w-100" onclick="showAlert('info')">Show Alert</button>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-success w-100" onclick="changeBackground()">Change Background</button>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-warning w-100" onclick="getCurrentTime()">Get Time</button>
+                        </div>
+                        <div class="col-md-6">
+                            <button class="btn btn-info w-100" onclick="generateRandom()">Random Number</button>
+                        </div>
+                        <div class="col-md-6">
+                            <button class="btn btn-secondary w-100" onclick="toggleVisibility()">Toggle Text</button>
+                        </div>
+                    </div>
+                    
+                    <div id="demoOutput" class="mt-3 p-3" style="background: #f8f9fa; border-radius: 8px; min-height: 60px;">
+                        <em>Click any button above to see JavaScript in action!</em>
+                    </div>
+                    
+                    <div id="toggleText" class="mt-3 text-center">
+                        <span class="badge bg-primary">This text can be hidden/shown with JavaScript!</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="advanced" class="glass-card p-4">
+            <h2 class="section-header">Example 3: Form Validation</h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4>JavaScript Form Code:</h4>
+                    <div class="code-block">
+function validateForm() {
+    let name = document.getElementById("userName").value;
+    let email = document.getElementById("userEmail").value;
+    
+    if (name == "") {
+        alert("Please enter your name!");
+        return false;
+    }
+    
+    if (!email.includes("@")) {
+        alert("Please enter a valid email!");
+        return false;
+    }
+    
+    alert("Form submitted successfully!");
+    return true;
+}</div>
+                </div>
+                <div class="col-lg-6">
+                    <h4>Try the Form:</h4>
+                    <div class="component-preview">
+                        <form onsubmit="return validateForm()">
+                            <div class="mb-3">
+                                <label for="userName" class="form-label">Name:</label>
+                                <input type="text" class="form-control" id="userName" placeholder="Enter your name">
+                            </div>
+                            <div class="mb-3">
+                                <label for="userEmail" class="form-label">Email:</label>
+                                <input type="email" class="form-control" id="userEmail" placeholder="Enter your email">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Form</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>  
+
+  <footer>
+    <div class="container">
+      <p class="mb-0">&copy; 2025 Ashmu Sharma Bhattarai — Full Stack Developer Portfolio</p>
+    </div>
+  </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        
+        let counter = 0;
+        
+        function increaseCounter() {
+            counter = counter + 1;
+            updateDisplay();
+        }
+        
+        function decreaseCounter() {
+            counter = counter - 1;
+            updateDisplay();
+        }
+        
+        function resetCounter() {
+            counter = 0;
+            updateDisplay();
+        }
+        
+        function updateDisplay() {
+            document.getElementById("counterValue").innerHTML = counter;
+        }
+
+        function changeMessage() {
+            document.getElementById("messageText").innerHTML = "You clicked the button! JavaScript is working!";
+        }
+        
+        function resetMessage() {
+            document.getElementById("messageText").innerHTML = "Hello! Click the button below.";
+        }
+
+        function showJSDemo() {
+            document.getElementById("jsDemo").innerHTML = "<strong>JavaScript changed this text!</strong>";
+            document.getElementById("jsDemo").className = "mt-2 text-success";
+        }
+
+        function showAlert(type) {
+            alert("This is a JavaScript alert! You clicked the " + type + " button.");
+        }
+
+        let bgColorIndex = 0;
+        function changeBackground() {
+            const colors = ['#f8f9fa', '#e3f2fd', '#f3e5f5', '#e8f5e8', '#fff3cd'];
+            const colorNames = ['Light Gray', 'Light Blue', 'Light Purple', 'Light Green', 'Light Yellow'];
+            
+            bgColorIndex = (bgColorIndex + 1) % colors.length;
+            document.body.style.backgroundColor = colors[bgColorIndex];
+            
+            document.getElementById("demoOutput").innerHTML = 
+                `<strong>Background changed to: ${colorNames[bgColorIndex]}</strong>`;
+        }
+
+        function getCurrentTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById("demoOutput").innerHTML = 
+                `<strong>Current time:</strong> ${timeString}`;
+        }
+
+        function generateRandom() {
+            const randomNum = Math.floor(Math.random() * 100) + 1;
+            document.getElementById("demoOutput").innerHTML = 
+                `<strong>Random number generated:</strong> ${randomNum}`;
+        }
+
+        let isVisible = true;
+        function toggleVisibility() {
+            const toggleText = document.getElementById("toggleText");
+            if (isVisible) {
+                toggleText.style.display = "none";
+                document.getElementById("demoOutput").innerHTML = 
+                    "<strong>Text hidden!</strong> Click again to show it.";
+            } else {
+                toggleText.style.display = "block";
+                document.getElementById("demoOutput").innerHTML = 
+                    "<strong>Text shown!</strong> Click again to hide it.";
+            }
+            isVisible = !isVisible;
+        }
+
+        function validateForm() {
+            let name = document.getElementById("userName").value;
+            let email = document.getElementById("userEmail").value;
+            
+            if (name == "") {
+                alert("Please enter your name!");
+                return false;
+            }
+            
+            if (!email.includes("@")) {
+                alert("Please enter a valid email!");
+                return false;
+            }
+            
+            alert("Form submitted successfully! Name: " + name + ", Email: " + email);
+            return false; 
+        }
+
+        function encourageJS() {
+            const messages = [
+                "JavaScript powers the modern web!",
+                "Start building interactive experiences!",
+                "From beginner to pro - JavaScript awaits!",
+                "Make your websites come alive with JS!",
+                "Join millions of JavaScript developers!"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            alert(randomMessage);
+        }
+    </script>
+</body>
+</html>

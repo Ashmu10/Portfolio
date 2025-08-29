@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Learning Guide - Professional Edition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+            --text-gradient: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+            --dark-bg: #0f172a;
+            --nav-bg: rgba(17, 24, 39, 0.95);
+            --card-bg: rgba(248, 247, 247, 0.95);
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --text-color: #2c3e50;
+            --light-bg: #f8f9fa;
+            --border-color: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e6f0ff 0%, #f5f7fa 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-top: 70px;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            background-color: var(--nav-bg) !important;
+        }
+
+        .professional-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .professional-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .section-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .card-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .code-example {
+            background: #1e1e1e;
+            color: #e6e6e6;
+            padding: 1.5rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .code-example .comment {
+            color: #7c7c7c;
+        }
+
+        .code-example .tag {
+            color: #569cd6;
+        }
+
+        .code-example .attribute {
+            color: #9cdcfe;
+        }
+
+        .code-example .string {
+            color: #ce9178;
+        }
+
+        .highlight-info {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-color);
+            margin: 1rem 0;
+        }
+
+        .contact-form-section {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .form-body {
+            padding: 2rem;
+            background: #fafafa;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+
+        .btn-gradient {
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+            border-radius: 10px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+            color: white;
+        }
+
+        .btn-outline-secondary {
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .btn-outline-secondary:hover {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .pros-cons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .pros-section, .cons-section {
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .pros-section {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-color: #28a745;
+        }
+
+        .cons-section {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border-color: #dc3545;
+        }
+
+        .final-section {
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 30px 0;
+            background: var(--dark-bg);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            color: #ebe3e3;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            .pros-cons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">My Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navLinks">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="html.html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                    <li class="nav-item"><a class="nav-link" href="project.html">Projects</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+
+        <header class="section-header">
+            <h1 class="section-title">HTML Mastery Guide</h1>
+            <p class="section-subtitle">Learn the Foundation of Modern Web Development</p>
+        </header>
+
+        <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+                <div class="professional-card p-4 h-100">
+                    <h2 class="card-title">What is HTML?</h2>
+                    <p><strong>HyperText Markup Language (HTML)</strong> is the standard markup language for creating web pages and web applications. It describes the structure of a web page semantically and originally included cues for the appearance of the document.</p>
+                    
+                    <div class="highlight-info">
+                        <strong>Core Function:</strong> HTML uses markup tags to structure content, define elements, and create the foundation that CSS and JavaScript build upon.
+                    </div>
+
+                    <h4 class="mt-4 mb-3">Key Features:</h4>
+                    <ul class="list-unstyled">
+                        <li>✓ Platform-independent markup language</li>
+                        <li>✓ Semantic structure for content</li>
+                        <li>✓ SEO-friendly document structure</li>
+                        <li>✓ Accessibility support built-in</li>
+                        <li>✓ Integration with CSS and JavaScript</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="professional-card p-4 h-100">
+                    <h2 class="card-title">HTML Document Structure</h2>
+                    <p>Every HTML document follows a standard structure that browsers understand and render properly.</p>
+                    
+                    <div class="code-example">
+<span class="comment">&lt;!-- Basic HTML5 Document Structure --&gt;</span>
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attribute">lang=</span><span class="string">"en"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attribute">charset=</span><span class="string">"UTF-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attribute">name=</span><span class="string">"viewport"</span> <span class="attribute">content=</span><span class="string">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Page Title<span class="tag">&lt;/title&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>Main Heading<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span>Your content goes here<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+ <div class="row g-4 mb-4">
+     <div class="col-12">
+     <div class="professional-card p-4">
+       <h2 class="card-title">Simple HTML Example</h2>
+                    
+ <h1>Welcome to My Website</h1>
+    <h2>About Me</h2>
+    <p>Hi! I am Ashmu and I am learning web development. HTML is the foundation of every website you visit.</p>
+    
+    <p>Here are some things I am learning:</p>
+    <ul>
+        <li>HTML for structure</li>
+        <li>CSS for styling</li>
+        <li>JavaScript for interactivity</li>
+    </ul>
+    
+    <h3>Contact Me</h3>
+    <p>You can reach me at: <a href="mailto:ctse25e.amu@ismt.edu.np.com">ctse25e.amu@ismt.edu.np.com</a></p>
+                    <div class="highlight-info mt-4">
+                        <strong>What This Code Produces:</strong> A simple webpage with a welcome message, personal introduction, skills list, image, and contact information - exactly like what's shown in your browser!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="professional-card p-4">
+                    <h2 class="card-title">Essential HTML Elements & Attributes</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Document Structure</h4>
+                            <div class="code-example">
+<span class="tag">&lt;html&gt;</span>      - Root element
+<span class="tag">&lt;head&gt;</span>      - Document metadata  
+<span class="tag">&lt;body&gt;</span>      - Document content
+<span class="tag">&lt;title&gt;</span>     - Page title
+<span class="tag">&lt;meta&gt;</span>      - Metadata
+                            </div>
+
+                            <h4>Content Elements</h4>
+                            <div class="code-example">
+<span class="tag">&lt;h1&gt;</span> to <span class="tag">&lt;h6&gt;</span> - Headings
+<span class="tag">&lt;p&gt;</span>         - Paragraphs
+<span class="tag">&lt;div&gt;</span>       - Block container
+<span class="tag">&lt;span&gt;</span>      - Inline container
+<span class="tag">&lt;br&gt;</span>        - Line break
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h4>Interactive Elements</h4>
+                            <div class="code-example">
+<span class="tag">&lt;a</span> <span class="attribute">href=</span><span class="string">"URL"</span><span class="tag">&gt;</span>Link<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;img</span> <span class="attribute">src=</span><span class="string">"file.jpg"</span> <span class="attribute">alt=</span><span class="string">"description"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button&gt;</span>Click Me<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;input</span> <span class="attribute">type=</span><span class="string">"text"</span><span class="tag">&gt;</span>
+                            </div>
+
+                            <h4>Common Attributes</h4>
+                            <div class="code-example">
+<span class="attribute">id=</span><span class="string">"unique-name"</span>    - Unique identifier
+<span class="attribute">class=</span><span class="string">"style-name"</span>   - CSS class
+<span class="attribute">style=</span><span class="string">"color: blue;"</span> - Inline styles
+<span class="attribute">title=</span><span class="string">"tooltip"</span>     - Hover tooltip
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="professional-card p-4">
+                    <h2 class="card-title">HTML Advantages & Limitations</h2>
+                    
+                    <div class="pros-cons-grid">
+                        <div class="pros-section">
+                            <h4>✅ Advantages</h4>
+                            <ul class="list-unstyled mt-3">
+                                <li>• Easy to learn and implement</li>
+                                <li>• Universal browser support</li>
+                                <li>• Free and open standard</li>
+                                <li>• Fast loading and lightweight</li>
+                                <li>• SEO-friendly structure</li>
+                                <li>• Excellent documentation</li>
+                                <li>• Strong community support</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="cons-section">
+                            <h4>❌ Limitations</h4>
+                            <ul class="list-unstyled mt-3">
+                                <li>• Limited styling capabilities</li>
+                                <li>• No built-in interactivity</li>
+                                <li>• Static content only</li>
+                                <li>• Requires CSS for visual appeal</li>
+                                <li>• Verbose for complex layouts</li>
+                                <li>• No data processing features</li>
+                                <li>• Browser compatibility issues (legacy)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="professional-card p-4">
+                    <h2 class="card-title">Professional Contact Form Example</h2>
+                    <p>This form demonstrates various HTML input types, validation, and professional styling:</p>
+                    
+                    <div class="contact-form-section mt-4">
+                        <div class="form-header">
+                            <h3 class="mb-2">Get In Touch</h3>
+                            <p class="mb-0">We're here to help with your web development needs</p>
+                        </div>
+                        
+                        <div class="form-body">
+                            <form id="contactForm" class="needs-validation" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="form-label">First Name *</label>
+                                        <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                        <div class="invalid-feedback">Please provide your first name.</div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="form-label">Last Name *</label>
+                                        <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                        <div class="invalid-feedback">Please provide your last name.</div>
+                                    </div>
+                                    
+                                    <div class="col-12">
+                                        <label for="email" class="form-label">Email Address *</label>
+                                        <input type="email" class="form-control" id="email" name="email" required>
+                                        <div class="invalid-feedback">Please provide a valid email address.</div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="subject" class="form-label">Subject *</label>
+                                        <select class="form-select" id="subject" name="subject" required>
+                                            <option value="">Choose a subject...</option>
+                                            <option value="general">General Inquiry</option>
+                                            <option value="support">Technical Support</option>
+                                            <option value="business">Business Partnership</option>
+                                            <option value="feedback">Feedback</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select a subject.</div>
+                                    </div>
+                                    
+                                    <div class="col-12">
+                                        <label class="form-label">Preferred Contact Method *</label>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="contactMethod" id="contactEmail" value="email" required>
+                                            <label class="form-check-label" for="contactEmail">Email</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="contactMethod" id="contactPhone" value="phone" required>
+                                            <label class="form-check-label" for="contactPhone">Phone</label>
+                                        </div>
+                                        <div class="invalid-feedback">Please select a contact method.</div>
+                                    </div>
+                                    
+                                    <div class="col-12">
+                                        <label for="message" class="form-label">Message *</label>
+                                        <textarea class="form-control" id="message" name="message" rows="4" placeholder="Please describe your inquiry..." required></textarea>
+                                        <div class="invalid-feedback">Please provide a message.</div>
+                                    </div>
+                                    
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
+                                            <label class="form-check-label" for="newsletter">
+                                                Subscribe to newsletter updates
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+                                            <label class="form-check-label" for="terms">
+                                                I agree to the Terms of Service and Privacy Policy *
+                                            </label>
+                                            <div class="invalid-feedback">You must agree to continue.</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-12">
+                                        <div class="d-flex gap-3 justify-content-end">
+                                            <button type="button" class="btn btn-outline-secondary" onclick="resetForm()">Reset</button>
+                                            <button type="submit" class="btn btn-gradient">
+                                                <span id="submitSpinner" class="spinner-border spinner-border-sm me-2 d-none"></span>
+                                                Send Message
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            
+                            <div id="successMessage" class="alert alert-success mt-3 d-none">
+                                <strong>✅ Success!</strong> Your message has been sent successfully. We'll contact you soon!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="professional-card p-4">
+                    <h2 class="card-title">HTML Best Practices</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Code Organization</h4>
+                            <ul>
+                                <li>Use proper indentation</li>
+                                <li>Close all tags properly</li>
+                                <li>Use semantic HTML5 elements</li>
+                                <li>Include alt attributes for images</li>
+                                <li>Validate your HTML code</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Accessibility</h4>
+                            <ul>
+                                <li>Use proper heading hierarchy</li>
+                                <li>Add alt text to images</li>
+                                <li>Use ARIA attributes when needed</li>
+                                <li>Ensure keyboard navigation works</li>
+                                <li>Test with screen readers</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-info mt-4">
+                        <strong>Pro Tip:</strong> Always validate your HTML using the W3C Markup Validator to ensure clean, standards-compliant code.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="final-section">
+            <h3>Ready to Continue Your Web Development Journey?</h3>
+            <p class="mb-3">HTML is just the beginning. Continue exploring CSS, JavaScript, and modern frameworks to become a full-stack developer!</p>
+            <button class="btn btn-gradient" onclick="showEncouragement()">Continue Learning</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Ashmu Sharma Bhattarai — Full Stack Developer Portfolio</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            if (this.checkValidity()) {
+
+                document.getElementById('submitSpinner').classList.remove('d-none');
+                
+                setTimeout(() => {
+                  
+                    document.getElementById('submitSpinner').classList.add('d-none');
+                    document.getElementById('successMessage').classList.remove('d-none');
+                    
+                    this.reset();
+                    this.classList.remove('was-validated');
+                    
+                    setTimeout(() => {
+                        document.getElementById('successMessage').classList.add('d-none');
+                    }, 5000);
+                }, 1500);
+            }
+            
+            this.classList.add('was-validated');
+        });
+
+        function resetForm() {
+            const form = document.getElementById('contactForm');
+            form.reset();
+            form.classList.remove('was-validated');
+            document.getElementById('successMessage').classList.add('d-none');
+        }
+
+        function showEncouragement() {
+            alert('Great choice! HTML is the foundation of all web development. Keep learning and building amazing websites!');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage || (currentPage === '' && linkPage === 'index.html')) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
